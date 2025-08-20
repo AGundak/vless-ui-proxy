@@ -2,6 +2,27 @@ const express = require('express')
 const sdk = require('3x-ui');
 const app = express()
 const env = require('dotenv');
+const cors = require('cors');
+
+const allowedOrigins = [
+    'https://218a26fddb.tapps.global/staging',
+];
+
+const corsOptions = {
+    origin: function (origin, callback) {
+        if (!origin) return callback(null, true);
+
+        if (allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+};
+
+app.use(cors(corsOptions));
 
 const port = 3000
 
@@ -28,5 +49,5 @@ app.get('/api/nl/client/:id', (req, res) => {
 })
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+  console.log(`App listening on port ${port}`)
 })
